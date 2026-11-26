@@ -1,0 +1,96 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>לומדים מילים באנגלית</title><style>html, body, #root { margin: 0; min-height: 100%; }
+body { background: #fff7e6; }
+.eg-root { max-width: 720px; margin: 0 auto; padding: 14px 12px 28px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; color: #2b2250; background: linear-gradient(180deg, #ffe9a8 0, #ffd6e8 30%, #d9ecff 70%, #e1f8e0 100%); min-height: 100vh; box-sizing: border-box; }
+.eg-head { text-align: center; padding: 8px 0 10px; }
+.eg-title { font-size: 28px; font-weight: 800; color: #6b2fbf; }
+.eg-sub { font-size: 14px; margin-top: 4px; color: #4a3f7a; }
+.eg-tabs { display: flex; gap: 8px; justify-content: center; margin: 8px 0; }
+.eg-tab, .eg-chip, .eg-mode, .eg-btn, .eg-opt, .eg-pair { font: inherit; cursor: pointer; border: 0; }
+.eg-tab { padding: 10px 26px; border-radius: 999px; background: #fff; font-weight: 700; font-size: 17px; min-height: 44px; box-shadow: 0 2px 0 #c9b8ee; color: #4a3f7a; }
+.eg-tab.is-on { background: #6b2fbf; color: #fff; }
+.eg-cats { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 8px 0; }
+.eg-chip { padding: 8px 12px; border-radius: 999px; background: #ffffffcc; font-size: 14px; min-height: 40px; color: #4a3f7a; }
+.eg-chip.is-on { background: #ff7a59; color: #fff; font-weight: 700; }
+.eg-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+.eg-mode { padding: 12px 8px; min-height: 48px; border-radius: 16px; background: #fff; font-size: 16px; font-weight: 700; color: #2b2250; box-shadow: 0 3px 0 #c9b8ee; }
+.eg-mode.is-on { background: #2fa8a0; color: #fff; box-shadow: 0 3px 0 #1c746e; }
+.eg-best { text-align: center; font-weight: 700; margin-bottom: 6px; }
+.eg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.eg-card { position: relative; background: #fff; border-radius: 18px; padding: 14px 8px 12px; text-align: center; cursor: pointer; box-shadow: 0 3px 0 #c9b8ee; min-height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; }
+.eg-card.is-wide { grid-column: 1 / -1; min-height: 0; flex-direction: row; justify-content: space-between; padding: 14px 16px; gap: 12px; }
+.eg-card.is-wide .eg-word { flex: 1; text-align: left; }
+.eg-card.is-wide .eg-he { flex: 1; }
+.eg-card.is-open { background: #fff3c4; box-shadow: 0 3px 0 #e2b93b; }
+.eg-card:focus-visible, .eg-opt:focus-visible, .eg-pair:focus-visible, .eg-mode:focus-visible, .eg-chip:focus-visible, .eg-tab:focus-visible, .eg-btn:focus-visible, .eg-say:focus-visible { outline: 3px solid #6b2fbf; outline-offset: 2px; }
+.eg-emoji { font-size: 40px; line-height: 1.1; }
+.eg-emoji.is-big { font-size: 64px; }
+.eg-word { font-size: 22px; font-weight: 800; }
+.eg-en { unicode-bidi: isolate; }
+.eg-he { font-size: 18px; color: #c0392b; font-weight: 700; }
+.eg-he.is-hidden { color: #8a82ad; font-weight: 400; font-size: 13px; }
+.eg-say { background: #e5f2ff; border: 0; border-radius: 50%; width: 44px; height: 44px; font-size: 20px; cursor: pointer; }
+.eg-say.is-big { width: 52px; height: 52px; font-size: 24px; vertical-align: middle; }
+.eg-panel { background: #ffffffd9; border-radius: 22px; padding: 16px; }
+.eg-center { text-align: center; }
+.eg-center h2 { margin: 6px 0; font-size: 22px; }
+.eg-big { font-size: 56px; }
+.eg-progress { height: 10px; background: #e6e0f5; border-radius: 99px; overflow: hidden; }
+.eg-progress span { display: block; height: 100%; background: linear-gradient(90deg, #ff7a59, #ffc93c); transition: width .3s; }
+.eg-meta { text-align: center; font-size: 14px; margin: 8px 0; color: #4a3f7a; }
+.eg-q { text-align: center; padding: 6px 0 10px; }
+.eg-qtext { font-size: 34px; font-weight: 800; margin: 4px 0; }
+.eg-hint { font-size: 14px; color: #6d64a0; }
+.eg-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.eg-opt { background: #fff; border-radius: 16px; padding: 14px 8px; min-height: 64px; font-size: 19px; font-weight: 700; box-shadow: 0 3px 0 #c9b8ee; color: #2b2250; }
+.eg-opt.is-right { background: #7bd88f; box-shadow: 0 3px 0 #3d9b52; }
+.eg-opt.is-wrong { background: #ffc2b8; box-shadow: 0 3px 0 #d9705c; }
+.eg-feedback { min-height: 28px; text-align: center; margin: 10px 0 4px; font-size: 17px; font-weight: 700; }
+.eg-btn { display: block; margin: 8px auto 0; padding: 12px 26px; min-height: 48px; border-radius: 999px; background: #ff7a59; color: #fff; font-size: 18px; font-weight: 800; box-shadow: 0 3px 0 #c4502f; }
+.eg-btn.is-alt { background: #fff; color: #4a3f7a; box-shadow: 0 3px 0 #c9b8ee; }
+.eg-pairs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+.eg-pair { min-height: 76px; border-radius: 14px; background: #6b2fbf; color: #fff; font-size: 18px; font-weight: 700; padding: 6px; box-shadow: 0 3px 0 #45207f; }
+.eg-pair.is-shown { background: #fff; color: #2b2250; box-shadow: 0 3px 0 #c9b8ee; }
+.eg-pair.is-found { background: #7bd88f; box-shadow: 0 3px 0 #3d9b52; }
+.eg-foot { text-align: center; font-size: 12px; color: #6d64a0; margin-top: 16px; }
+@media (min-width: 700px) { .eg-pairs { grid-template-columns: repeat(4, 1fr); } .eg-opts { gap: 14px; } }
+</style></head><body><div id="app"></div><script>const WORDS=[{"en": "school", "he": "בית ספר", "emoji": "🏫", "cat": "school", "id": "w0"}, {"en": "teacher", "he": "מורה", "emoji": "👩‍🏫", "cat": "school", "id": "w1"}, {"en": "pupil", "he": "תלמיד/ה", "emoji": "🧒", "cat": "school", "id": "w2"}, {"en": "grade", "he": "כיתה (שכבה)", "emoji": "🎓", "cat": "school", "id": "w3"}, {"en": "class", "he": "כיתה", "emoji": "🏫", "cat": "school", "id": "w4"}, {"en": "board", "he": "לוח", "emoji": "🧑‍🏫", "cat": "school", "id": "w5"}, {"en": "eraser", "he": "מחק", "emoji": "🧽", "cat": "school", "id": "w6"}, {"en": "chair", "he": "כיסא", "emoji": "🪑", "cat": "school", "id": "w7"}, {"en": "desk", "he": "שולחן כתיבה", "emoji": "🗄️", "cat": "school", "id": "w8"}, {"en": "notebook", "he": "מחברת", "emoji": "📓", "cat": "school", "id": "w9"}, {"en": "book", "he": "ספר", "emoji": "📚", "cat": "school", "id": "w10"}, {"en": "paper", "he": "נייר", "emoji": "📄", "cat": "school", "id": "w11"}, {"en": "pencil", "he": "עיפרון", "emoji": "✏️", "cat": "school", "id": "w12"}, {"en": "homework", "he": "שיעורי בית", "emoji": "📝", "cat": "school", "id": "w13"}, {"en": "lesson", "he": "שיעור", "emoji": "📖", "cat": "school", "id": "w14"}, {"en": "computer", "he": "מחשב", "emoji": "💻", "cat": "school", "id": "w15"}, {"en": "English", "he": "אנגלית", "emoji": "🇬🇧", "cat": "school", "id": "w16"}, {"en": "math", "he": "חשבון", "emoji": "➗", "cat": "school", "id": "w17"}, {"en": "art", "he": "אמנות", "emoji": "🎨", "cat": "school", "id": "w18"}, {"en": "music", "he": "מוזיקה", "emoji": "🎵", "cat": "school", "id": "w19"}, {"en": "sports", "he": "ספורט", "emoji": "⚽", "cat": "school", "id": "w20"}, {"en": "lunch", "he": "ארוחת צהריים", "emoji": "🥪", "cat": "school", "id": "w21"}, {"en": "food", "he": "אוכל", "emoji": "🍎", "cat": "school", "id": "w22"}, {"en": "friend", "he": "חבר/ה", "emoji": "🧑‍🤝‍🧑", "cat": "people", "id": "w23"}, {"en": "family", "he": "משפחה", "emoji": "👨‍👩‍👧", "cat": "people", "id": "w24"}, {"en": "sister", "he": "אחות", "emoji": "👧", "cat": "people", "id": "w25"}, {"en": "brother", "he": "אח", "emoji": "👦", "cat": "people", "id": "w26"}, {"en": "people", "he": "אנשים", "emoji": "👥", "cat": "people", "id": "w27"}, {"en": "house", "he": "בית", "emoji": "🏠", "cat": "home", "id": "w28"}, {"en": "town", "he": "עיירה / עיר", "emoji": "🏘️", "cat": "home", "id": "w29"}, {"en": "street", "he": "רחוב", "emoji": "🛣️", "cat": "home", "id": "w30"}, {"en": "address", "he": "כתובת", "emoji": "📍", "cat": "home", "id": "w31"}, {"en": "phone number", "he": "מספר טלפון", "emoji": "📞", "cat": "home", "id": "w32"}, {"en": "bird", "he": "ציפור", "emoji": "🐦", "cat": "home", "id": "w33"}, {"en": "talk", "he": "לדבר", "emoji": "🗣️", "cat": "actions", "id": "w34"}, {"en": "fly", "he": "לעוף", "emoji": "🕊️", "cat": "actions", "id": "w35"}, {"en": "write", "he": "לכתוב", "emoji": "✍️", "cat": "actions", "id": "w36"}, {"en": "learn", "he": "ללמוד", "emoji": "🎒", "cat": "actions", "id": "w37"}, {"en": "meet", "he": "לפגוש", "emoji": "🤝", "cat": "actions", "id": "w38"}, {"en": "see", "he": "לראות", "emoji": "👀", "cat": "actions", "id": "w39"}, {"en": "want", "he": "רוצה", "emoji": "🙋", "cat": "actions", "id": "w40"}, {"en": "need", "he": "צריך", "emoji": "❗", "cat": "actions", "id": "w41"}, {"en": "new", "he": "חדש", "emoji": "🆕", "cat": "describe", "id": "w42"}, {"en": "nice", "he": "נחמד", "emoji": "😊", "cat": "describe", "id": "w43"}, {"en": "happy", "he": "שמח", "emoji": "😄", "cat": "describe", "id": "w44"}, {"en": "thanks", "he": "תודה", "emoji": "🙏", "cat": "describe", "id": "w45"}, {"en": "please", "he": "בבקשה", "emoji": "🙂", "cat": "describe", "id": "w46"}, {"en": "day", "he": "יום", "emoji": "☀️", "cat": "days", "id": "w47"}, {"en": "week", "he": "שבוע", "emoji": "🗓️", "cat": "days", "id": "w48"}, {"en": "Sunday", "he": "יום ראשון", "emoji": "1️⃣", "cat": "days", "id": "w49"}, {"en": "Monday", "he": "יום שני", "emoji": "2️⃣", "cat": "days", "id": "w50"}, {"en": "Tuesday", "he": "יום שלישי", "emoji": "3️⃣", "cat": "days", "id": "w51"}, {"en": "Friday", "he": "יום שישי", "emoji": "🕯️", "cat": "days", "id": "w52"}];const SENTENCES=[{"en": "What's your name?", "he": "איך קוראים לך?", "emoji": "🙋", "id": "s0"}, {"en": "How old are you?", "he": "בן/בת כמה אתה/את?", "emoji": "🎂", "id": "s1"}, {"en": "I am ___ years old.", "he": "אני בן/בת ___.", "emoji": "🎈", "id": "s2"}, {"en": "Where do you live?", "he": "איפה אתה/את גר/ה?", "emoji": "📍", "id": "s3"}, {"en": "I live in ___.", "he": "אני גר/ה ב־___.", "emoji": "🏠", "id": "s4"}, {"en": "I go to school.", "he": "אני הולך/ת לבית הספר.", "emoji": "🎒", "id": "s5"}, {"en": "What's your class?", "he": "באיזו כיתה אתה/את?", "emoji": "🏫", "id": "s6"}, {"en": "Let's go!", "he": "בואו נלך!", "emoji": "🏃", "id": "s7"}, {"en": "Do you have ___?", "he": "יש לך ___?", "emoji": "❓", "id": "s8"}, {"en": "I don't have ___.", "he": "אין לי ___.", "emoji": "🙅", "id": "s9"}, {"en": "It's ___ street.", "he": "זה רחוב ___.", "emoji": "🛣️", "id": "s10"}, {"en": "My favorite is ___.", "he": "האהוב עליי הוא ___.", "emoji": "⭐", "id": "s11"}, {"en": "What's your favorite?", "he": "מה האהוב עליך?", "emoji": "💭", "id": "s12"}];const CATS=[['school','בית ספר','🏫'],['people','אנשים ומשפחה','👨‍👩‍👧'],['home','בית ורחוב','🏠'],['actions','פעולות','🏃'],['describe','תיאור','😊'],['days','ימים ונושאים','🗓️']];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function speak(t){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t.replace(/___/g,' blank '));u.lang='en-US';u.rate=.8;const v=s.getVoices().find(x=>x.lang.toLowerCase().startsWith('en'));if(v)u.voice=v;s.speak(u)}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const En=t=>'<bdi dir="ltr" class="eg-en">'+esc(t)+'</bdi>';
+const st={mode:'learn',kind:'words',cat:'all',open:null,best:+(localStorage.getItem('egbest')||0),quiz:null,pairs:null};
+const app=document.getElementById('app');
+const pool=()=>st.kind==='sentences'?SENTENCES:(st.cat==='all'?WORDS:WORDS.filter(w=>w.cat===st.cat));
+const gpool=()=>{const p=pool();return p.length>=4?p:WORDS};
+function newQuiz(){const p=gpool();const total=Math.min(10,p.length);st.quiz={q:shuffle(p).slice(0,total),i:0,score:0,picked:null,retry:false,done:false,opts:null}}
+function newPairs(){const p=shuffle(gpool()).slice(0,6);st.pairs={cards:shuffle(p.flatMap(x=>[{k:x.id+'e',id:x.id,t:x.en,l:'en'},{k:x.id+'h',id:x.id,t:x.he,l:'he'}])),sel:[],found:[],tries:0,lock:false}}
+function setMode(m){st.mode=m;if(m==='en2he'||m==='he2en'){newQuiz();autoSpeak()}if(m==='pairs')newPairs();render()}
+function autoSpeak(){const z=st.quiz;if(st.mode==='en2he'&&z&&!z.done&&z.q[z.i])speak(z.q[z.i].en)}
+function opts(){const z=st.quiz;if(!z.opts){const q=z.q[z.i];z.opts=shuffle([q,...shuffle(gpool().filter(p=>p.id!==q.id)).slice(0,3)])}return z.opts}
+function render(){
+const sent=st.kind==='sentences';let h='<div class="eg-root"><header class="eg-head"><div class="eg-title">🌈 לומדים מילים באנגלית</div><div class="eg-sub">'+WORDS.length+' מילים · '+SENTENCES.length+' משפטים · עם תרגום לעברית ו־🔊 הקראה</div></header>';
+h+='<div class="eg-tabs">'+[['words','מילים'],['sentences','משפטים']].map(k=>'<button class="eg-tab'+(st.kind===k[0]?' is-on':'')+'" data-a="kind" data-v="'+k[0]+'">'+k[1]+'</button>').join('')+'</div>';
+if(!sent)h+='<div class="eg-cats"><button class="eg-chip'+(st.cat==='all'?' is-on':'')+'" data-a="cat" data-v="all">🌟 הכול</button>'+CATS.map(c=>'<button class="eg-chip'+(st.cat===c[0]?' is-on':'')+'" data-a="cat" data-v="'+c[0]+'">'+c[2]+' '+c[1]+'</button>').join('')+'</div>';
+h+='<div class="eg-modes">'+[['learn','📖 לומדים'],['en2he','🎯 מה זה בעברית?'],['he2en','🔤 איך אומרים באנגלית?'],['pairs','🃏 זוגות']].map(m=>'<button class="eg-mode'+(st.mode===m[0]?' is-on':'')+'" data-a="mode" data-v="'+m[0]+'">'+m[1]+'</button>').join('')+'</div>';
+if(st.best>0&&st.mode!=='learn')h+='<div class="eg-best">השיא שלכם: ⭐ '+st.best+'</div>';
+if(st.mode==='learn'){h+='<div class="eg-grid">'+pool().map(it=>{const o=st.open===it.id;return '<div class="eg-card'+(o?' is-open':'')+(sent?' is-wide':'')+'" role="button" tabindex="0" data-a="card" data-v="'+it.id+'"><div class="eg-emoji">'+it.emoji+'</div><div class="eg-word">'+En(it.en)+'</div><div class="eg-he'+(o?'':' is-hidden')+'">'+(o?esc(it.he):'לחצו לתרגום')+'</div><button class="eg-say" aria-label="השמעה" data-a="say" data-v="'+esc(it.en)+'">🔊</button></div>'}).join('')+'</div>'}
+else if(st.mode==='pairs'){const p=st.pairs;const win=p.found.length===p.cards.length/2;h+='<div class="eg-panel"><div class="eg-meta">מצאו זוגות: מילה באנגלית ↔ התרגום · '+p.found.length+'/'+p.cards.length/2+' · ניסיונות: '+p.tries+'</div><div class="eg-pairs">'+p.cards.map(c=>{const sh=p.sel.includes(c.k)||p.found.includes(c.id);return '<button class="eg-pair'+(sh?' is-shown':'')+(p.found.includes(c.id)?' is-found':'')+'" data-a="pair" data-v="'+c.k+'">'+(sh?(c.l==='en'?En(c.t):esc(c.t)):'❓')+'</button>'}).join('')+'</div>'+(win?'<div class="eg-center"><div class="eg-big">🎉</div><h2>מצאתם את כל הזוגות ב־'+p.tries+' ניסיונות!</h2></div>':'')+'<button class="eg-btn" data-a="newpairs">משחק חדש 🔁</button><button class="eg-btn is-alt" data-a="mode" data-v="learn">חזרה ללמידה</button></div>'}
+else{const z=st.quiz,dir=st.mode;if(z.done){const tot=z.q.length,stars=z.score>=tot?3:z.score>=tot*.7?2:1;h+='<div class="eg-panel eg-center"><div class="eg-big">'+'⭐'.repeat(stars)+'</div><h2>כל הכבוד! '+z.score+' מתוך '+tot+' בפעם הראשונה</h2><p>'+(stars===3?'מושלם!':'עוד סיבוב ותשתפרו עוד יותר 💪')+'</p><button class="eg-btn" data-a="again">סיבוב חדש 🔁</button><button class="eg-btn is-alt" data-a="mode" data-v="learn">חזרה ללמידה</button></div>'}
+else{const q=z.q[z.i],right=z.picked===q.id,wrong=z.picked&&z.picked[0]==='x'?z.picked.slice(2):null;
+h+='<div class="eg-panel"><div class="eg-progress"><span style="width:'+(z.i/z.q.length*100)+'%"></span></div><div class="eg-meta">שאלה '+(z.i+1)+' מתוך '+z.q.length+' · ⭐ '+z.score+'</div><div class="eg-q"><div class="eg-emoji is-big">'+q.emoji+'</div>'+(dir==='en2he'?'<div class="eg-qtext">'+En(q.en)+' <button class="eg-say is-big" aria-label="השמעה" data-a="say" data-v="'+esc(q.en)+'">🔊</button></div>':'<div class="eg-qtext">'+esc(q.he)+'</div>')+'<div class="eg-hint">'+(dir==='en2he'?'מה זה בעברית?':'איך אומרים באנגלית?')+'</div></div><div class="eg-opts">'+opts().map(o=>{const s=right&&o.id===q.id?'is-right':wrong===o.id?'is-wrong':'';return '<button class="eg-opt '+s+'" data-a="ans" data-v="'+o.id+'"'+(right&&o.id!==q.id?' disabled':'')+'>'+(dir==='en2he'?esc(o.he):En(o.en))+'</button>'}).join('')+'</div><div class="eg-feedback">'+(right?'✅ נכון! '+(z.retry?'(נסו שוב בסיבוב הבא בלי טעות)':''):wrong?'🤔 כמעט, נסו שוב. אפשר גם לשמוע שוב את המילה.':'')+'</div>'+(right?'<button class="eg-btn" data-a="next">'+(z.i+1>=z.q.length?'סיום':'הבאה ←')+'</button>':'')+'</div>'}}
+h+='<footer class="eg-foot">הקראה בקול נשמעת במכשיר שיש בו קול באנגלית. אם אין קול, אפשר פשוט לקרוא 😊</footer></div>';app.innerHTML=h}
+function act(el){const a=el.dataset.a,v=el.dataset.v;
+if(a==='kind'){st.kind=v;st.cat='all';st.open=null;if(st.mode==='en2he'||st.mode==='he2en')newQuiz();if(st.mode==='pairs')newPairs();render();autoSpeak()}
+else if(a==='cat'){st.cat=v;st.open=null;if(st.mode==='en2he'||st.mode==='he2en')newQuiz();if(st.mode==='pairs')newPairs();render();autoSpeak()}
+else if(a==='mode')setMode(v);
+else if(a==='say')speak(v);
+else if(a==='card'){const it=[...WORDS,...SENTENCES].find(x=>x.id===v);st.open=st.open===v?null:v;speak(it.en);render()}
+else if(a==='ans'){const z=st.quiz,q=z.q[z.i];if(z.picked===q.id)return;if(v===q.id){z.picked=q.id;if(!z.retry){z.score++;if(z.score>st.best){st.best=z.score;try{localStorage.setItem('egbest',z.score)}catch(e){}}}if(st.mode==='he2en')speak(q.en)}else{z.retry=true;z.picked='x:'+v}render()}
+else if(a==='next'){const z=st.quiz;if(z.i+1>=z.q.length)z.done=true;else{z.i++;z.picked=null;z.retry=false;z.opts=null}render();autoSpeak()}
+else if(a==='again'){newQuiz();render();autoSpeak()}
+else if(a==='newpairs'){newPairs();render()}
+else if(a==='pair'){const p=st.pairs;if(p.lock||p.sel.includes(v))return;const c=p.cards.find(x=>x.k===v);if(p.found.includes(c.id))return;if(c.l==='en')speak(c.t);p.sel.push(v);if(p.sel.length===2){p.tries++;const[x,y]=p.sel.map(k=>p.cards.find(z=>z.k===k));if(x.id===y.id&&x.l!==y.l){p.found.push(x.id);p.sel=[]}else{p.lock=true;render();setTimeout(()=>{p.sel=[];p.lock=false;render()},900);return}}render()}}
+app.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el)act(el)});
+app.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.a==='card'){e.preventDefault();act(e.target)}});
+render();
+</script></body></html>
